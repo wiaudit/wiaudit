@@ -141,8 +141,25 @@ def repo_ids_from_snapshot(snapshot: AzureSnapshot, repo: RepoInfo) -> tuple[Rep
     return repo, False
 
 
+_EXPR_NAME = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)\s*\}\}\s*$")
+
+
+def resolve_client_id(client_id: str | None, overrides: dict[str, str] | None) -> str | None:
+    """Map `${{ secrets.AZURE_CLIENT_ID }}` to a real GUID given --client-id NAME=GUID (or GUID for all)."""
+    if not overrides or not client_id or _GUID.match(client_id):
+        return client_id
+    m = _EXPR_NAME.search(client_id)
+    name = m.group(1).upper() if m else None
+    if name and name in overrides:
+        return overrides[name]
+    return overrides.get("*", client_id)
+
+
 def diagnose(
-    workflows: list[Workflow], snapshot: AzureSnapshot, repo: RepoInfo
+    workflows: list[Workflow],
+    snapshot: AzureSnapshot,
+    repo: RepoInfo,
+    client_ids: dict[str, str] | None = None,
 ) -> tuple[list[JobDiagnosis], list[Finding]]:
     diagnoses: list[JobDiagnosis] = []
     findings: list[Finding] = []
@@ -158,7 +175,7 @@ def diagnose(
                     continue
                 seen.add(key)
                 perm, _src = effective_id_token(wf, job)
-                idents, how = _candidate_identities(snapshot, ls.client_id, repo)
+                idents, how = _candidate_identities(snapshot, resolve_client_id(ls.client_id, client_ids), repo)
                 exp = expected_full_subjects(wf, job, repo)
                 d = JobDiagnosis(
                     workflow=wf.path,

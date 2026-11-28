@@ -471,3 +471,29 @@ def test_doctor_takes_repo_ids_from_immutable_credentials():
     assert diags[0].status == "ok" and not findings
     assert diags[0].matched == ["repo:Org@11/App@22:ref:refs/heads/main"]
     assert any("immutable credential" in h for h in diags[0].hints)
+
+
+def test_doctor_client_id_override_selects_one_identity():
+    from wiaudit.doctor import resolve_client_id
+    from wiaudit.models import AzureSnapshot, Identity
+
+    assert resolve_client_id("${{ secrets.AZURE_CLIENT_ID }}", {"AZURE_CLIENT_ID": "g1"}) == "g1"
+    assert resolve_client_id("${{ vars.OTHER }}", {"*": "g2"}) == "g2"
+    assert resolve_client_id("11111111-1111-1111-1111-111111111111", {"*": "g2"}).startswith("1111")
+
+    gh = "https://token.actions.githubusercontent.com"
+    a = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+    b = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
+    snap = AzureSnapshot(tenant_id="t", identities=[
+        Identity(kind="app", display_name="good", client_id=a,
+                 federated_credentials=[FederatedCredential("m", gh, "repo:o/r:ref:refs/heads/main")]),
+        Identity(kind="app", display_name="wrong", client_id=b,
+                 federated_credentials=[FederatedCredential("p", gh, "repo:o/r:pull_request")]),
+    ])
+    wf = parse_workflow_text(
+        "on:\n  push:\n    branches: [main]\njobs:\n  d:\n    permissions:\n      id-token: write\n    steps:\n"
+        "      - uses: azure/login@v2\n        with:\n          client-id: ${{ secrets.AZURE_CLIENT_ID }}\n", "w.yml")
+    repo = RepoInfo("o/r", created_at="2024-01-01")
+    assert diagnose([wf], snap, repo)[0][0].status == "ok"  # some identity trusting the repo matches
+    d = diagnose([wf], snap, repo, {"AZURE_CLIENT_ID": b})[0][0]
+    assert d.status == "no-match" and "wrong" in d.identity

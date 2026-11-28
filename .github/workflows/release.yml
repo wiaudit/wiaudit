@@ -70,3 +70,16 @@ jobs:
             echo "attempt $i failed, waiting 60 s"; sleep 60
           done
           exit 1
+  major-tag:
+    # Moves the major tag (e.g. v0) to this release so `uses: wiaudit/wiaudit@v0` always gets the latest v0.x
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Move major version tag
+        run: |
+          MAJOR="${GITHUB_REF_NAME%%.*}"
+          git tag -f "$MAJOR" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$MAJOR"

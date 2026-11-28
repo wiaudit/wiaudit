@@ -69,6 +69,8 @@ wiaudit scan --azure azure-snapshot.json --github repos.json \
              --allowed-owners my-org,my-other-org      # optional: flag every other owner
 
 cd my-repo && wiaudit doctor --azure ../azure-snapshot.json --github ../repos.json
+# client-id read from a secret? tell doctor which identity it is:
+#   wiaudit doctor --azure ../azure-snapshot.json --client-id AZURE_CLIENT_ID=<app-client-id>
 ```
 
 Permissions needed to collect: Azure **Reader** on the subscriptions, and in Entra the ability to read

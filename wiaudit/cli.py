@@ -94,7 +94,11 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     if not repo:
         print("Could not detect owner/repo from git remote. Pass --repo-slug owner/repo.", file=sys.stderr)
         return 1
-    diags, _ = diagnose(workflows, snapshot, repo)
+    overrides: dict[str, str] = {}
+    for item in args.client_id or []:
+        name, _, guid = item.rpartition("=")
+        overrides[name.strip().upper() or "*"] = guid.strip()
+    diags, _ = diagnose(workflows, snapshot, repo, overrides or None)
     if not diags:
         print("No jobs using azure/login with OIDC were found.")
     icon = {
@@ -207,6 +211,13 @@ def build_parser() -> argparse.ArgumentParser:
     d.add_argument("--repo", default=".")
     d.add_argument("--repo-slug")
     d.add_argument("--github")
+    d.add_argument(
+        "--client-id",
+        action="append",
+        metavar="[SECRET_NAME=]GUID",
+        help="real client ID for azure/login steps that read it from a secret, e.g. "
+        "--client-id AZURE_CLIENT_ID=1111-... (repeatable) or just a GUID for all jobs",
+    )
     d.set_defaults(func=cmd_doctor)
 
     c = sub.add_parser("collect", help="read-only collection using your az / gh login")
