@@ -2,6 +2,8 @@
 
 > **Alpha.** Tested on a large production tenant. Feedback and issues welcome.
 
+**Docs and troubleshooting guides: [wiaudit.github.io/wiaudit](https://wiaudit.github.io/wiaudit/)**
+
 **Fix `AADSTS700213` and find risky OIDC trust between GitHub Actions and Azure / Microsoft Entra ID.**
 
 ```text
