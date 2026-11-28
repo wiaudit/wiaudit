@@ -230,6 +230,9 @@ def build_parser() -> argparse.ArgumentParser:
     cg.add_argument("--output", "-o", default="repos.json")
     cg.set_defaults(func=cmd_collect_github)
 
+    m = sub.add_parser("mcp", help="run the local MCP server over stdio (for AI coding agents)")
+    m.set_defaults(func=lambda _a: __import__("wiaudit.mcp_server", fromlist=["main"]).main() or 0)
+
     r = sub.add_parser("rules", help="list rules")
     r.set_defaults(func=cmd_rules)
     return p

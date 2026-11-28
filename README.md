@@ -52,7 +52,6 @@ with Contributor/Owner, trust to deleted or renamed repos, identities at the 20-
 pip install wiaudit
 # latest from GitHub:
 pip install git+https://github.com/wiaudit/wiaudit.git
-pip install "wiaudit[mcp]"     # + MCP server
 ```
 
 Requires Python 3.10+, and for collection: Azure CLI (`az login`) and GitHub CLI (`gh auth login`).
@@ -130,11 +129,15 @@ Without a snapshot the action checks workflows only (WIA101–104). Findings app
 
 ## MCP server (for AI coding agents)
 
+Listed in the official MCP Registry as `io.github.wiaudit/wiaudit`. Manual setup:
+
 ```json
-{ "mcpServers": { "wiaudit": { "command": "wiaudit-mcp" } } }
+{ "mcpServers": { "wiaudit": { "command": "uvx", "args": ["wiaudit", "mcp"] } } }
 ```
 
-Tools: `scan`, `doctor`, `list_rules` — all read‑only, local files only.
+or, with wiaudit already installed: `"command": "wiaudit", "args": ["mcp"]`.
+
+Tools: `scan`, `doctor`, `list_rules` — all read-only, local files only.
 
 ## Snapshot format
 

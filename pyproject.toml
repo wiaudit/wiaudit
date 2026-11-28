@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wiaudit"
-version = "0.1.8"
+version = "0.1.9"
 description = "Fix AADSTS700213 and audit GitHub Actions to Azure OIDC: finds risky federated credentials (workload identity federation) in Entra ID and explains why azure/login cannot get a token."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
-dependencies = ["PyYAML>=6.0"]
+dependencies = ["PyYAML>=6.0", "mcp>=1.2"]
 keywords = ["azure", "entra-id", "azure-ad", "github-actions", "azure-login", "oidc", "workload-identity-federation", "federated-credentials", "aadsts700213", "managed-identity", "devsecops", "security", "audit", "mcp"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -25,7 +25,7 @@ Homepage = "https://github.com/wiaudit/wiaudit"
 Issues = "https://github.com/wiaudit/wiaudit/issues"
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.2"]
+mcp = []  # kept for backwards compatibility; mcp is now a core dependency
 dev = ["pytest>=8"]
 
 [project.scripts]
