@@ -18,6 +18,10 @@ wiaudit collect azure -o azure-snapshot.json --all-subscriptions
 wiaudit doctor --azure azure-snapshot.json      # run inside the repository
 ```
 
+## Need an expert review?
+
+[Fixed-price GitHub Actions → Azure trust audit](audit.md): report, remediation plan with ready-to-run commands, walkthrough with your team.
+
 ## Guides
 
 - [AADSTS700213 in GitHub Actions: every cause and the exact fix](aadsts700213.md)

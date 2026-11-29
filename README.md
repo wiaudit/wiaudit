@@ -2,7 +2,7 @@
 
 > **Alpha.** Tested on a large production tenant. Feedback and issues welcome.
 
-**Docs and troubleshooting guides: [wiaudit.github.io/wiaudit](https://wiaudit.github.io/wiaudit/)**
+**Docs and troubleshooting guides: [wiaudit.dev](https://wiaudit.dev/)**
 
 **Fix `AADSTS700213` and find risky OIDC trust between GitHub Actions and Azure / Microsoft Entra ID.**
 
@@ -174,9 +174,8 @@ app registrations in Entra ID are enough. Nothing is modified.
 ## Commercial support
 
 Need a one-off audit of your tenant with a remediation plan, organization-wide scanning, or
-compliance reports (NIS2 / ISO 27001)? Open a
-[GitHub Discussion](https://github.com/wiaudit/wiaudit/discussions) or an issue with the label
-`commercial`.
+compliance evidence (NIS2 / ISO 27001)? See the
+[fixed-price audit](https://wiaudit.dev/audit.html) or email **hello@wiaudit.dev**.
 
 ## Limits (v0.1)
 

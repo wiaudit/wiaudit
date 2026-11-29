@@ -2,3 +2,4 @@ title: wiaudit
 description: Fix AADSTS700213 and audit GitHub Actions to Azure OIDC trust (federated identity credentials in Microsoft Entra ID).
 theme: jekyll-theme-primer
 include: [llms.txt]
+url: "https://wiaudit.dev"

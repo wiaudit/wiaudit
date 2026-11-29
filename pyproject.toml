@@ -21,7 +21,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/wiaudit/wiaudit"
+Homepage = "https://wiaudit.dev/"
+Source = "https://github.com/wiaudit/wiaudit"
+Documentation = "https://wiaudit.dev/aadsts700213.html"
 Issues = "https://github.com/wiaudit/wiaudit/issues"
 
 [project.optional-dependencies]
